@@ -53,11 +53,11 @@ const mono = (name) => read('src', 'logos', `${name}-logo-mono.svg`).trim().repl
 // ---------------------------------------------------------------- parts of a page
 
 /** A screenshot in the visitor's colour scheme, in two sizes: w and h are the larger file's */
-function shot(name, w, h, alt, sizes, eager = false) {
+function shot(name, w, h, alt, sizes) {
 	const set = (mode) => `/img/shot-${name}-${mode}-half.webp ${w / 2}w, /img/shot-${name}-${mode}.webp ${w}w`;
 	return (
 		`<picture><source media="(prefers-color-scheme: light)" type="image/webp" srcset="${set('light')}" sizes="${sizes}">` +
-		`<img class="shot" src="/img/shot-${name}-dark.webp" srcset="${set('dark')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`
+		`<img class="shot" src="/img/shot-${name}-dark.webp" srcset="${set('dark')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`
 	);
 }
 
