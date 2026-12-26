@@ -21,8 +21,7 @@
   --rule: #2c3131;
   /* The edge of a control: 3:1 on the background */
   --control: #6a7474;
-  /* The shapes of the marks */
-  --sq: #58a6ff;
+  /* The marks' lime and teal */
   --ci: #a3e635;
   --ov: #3fd0c4;
   /* Blue and teal as text colours */
@@ -47,7 +46,6 @@
     --muted: #566064;
     --rule: #dde1e2;
     --control: #7e888b;
-    --sq: #1f6feb;
     --ci: #4d8f06;
     --ov: #0f9e96;
     --blue: #1f6feb;
