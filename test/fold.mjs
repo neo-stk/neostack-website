@@ -4,31 +4,14 @@
 //
 //   node test/fold.mjs                 needs the package "playwright" with Chromium
 //   PLAYWRIGHT=<path to a playwright package> node test/fold.mjs
-import fs from 'node:fs';
-import http from 'node:http';
-import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { base, server } from './serve.mjs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
-const dist = path.resolve(process.env.DIST_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist'));
 
 /** Windows from a phone to a large screen, wide and tall ones, and a very short one */
 const WINDOWS = [[360, 560], [360, 640], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 1024], [1366, 768], [1440, 900], [1920, 600], [1920, 1080], [1080, 1920], [2560, 950], [2560, 1440]];
 const PAGES = ['/', '/de/'];
-
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
-const server = http.createServer((req, res) => {
-	let p = decodeURIComponent(req.url.split('?')[0]);
-	if (p.endsWith('/')) p += 'index.html';
-	fs.readFile(path.join(dist, p), (err, data) => {
-		if (err) { res.writeHead(404); return res.end('not found'); }
-		res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-		res.end(data);
-	});
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch();
 const problems = [];

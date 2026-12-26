@@ -5,14 +5,10 @@
 //
 //   node test/seam.mjs                 needs the package "playwright" with Chromium
 //   PLAYWRIGHT=<path to a playwright package> node test/seam.mjs
-import fs from 'node:fs';
-import http from 'node:http';
-import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { base, server } from './serve.mjs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
-const dist = path.resolve(process.env.DIST_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist'));
 
 /** A hairline shows or hides with the display's scaling and with where the page is scrolled to */
 const SCALES = [1, 1.25, 1.5, 2];
@@ -21,19 +17,6 @@ const WINDOWS = [[1600, 1000], [390, 844]];
 const SCHEMES = ['dark', 'light'];
 /** How far a pixel may be from the colours between seam and slab, as a distance in RGB */
 const LIMIT = 10;
-
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
-const server = http.createServer((req, res) => {
-	let p = decodeURIComponent(req.url.split('?')[0]);
-	if (p.endsWith('/')) p += 'index.html';
-	fs.readFile(path.join(dist, p), (err, data) => {
-		if (err) { res.writeHead(404); return res.end('not found'); }
-		res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-		res.end(data);
-	});
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch();
 const problems = [];
