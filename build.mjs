@@ -62,9 +62,9 @@ function shot(name, w, h, alt, sizes) {
 }
 
 /** A logo for the dark and for the light scheme */
-const logo = (file, alt, cls, w, h) =>
-	`<img class="${cls} only-dark" src="/img/${file}-on-dark.svg" width="${w}" height="${h}" alt="${esc(alt)}">` +
-	`<img class="${cls} only-light" src="/img/${file}-on-light.svg" width="${w}" height="${h}" alt="${esc(alt)}">`;
+const logo = (file, alt, w, h) =>
+	`<img class="only-dark" src="/img/${file}-on-dark.svg" width="${w}" height="${h}" alt="${esc(alt)}">` +
+	`<img class="only-light" src="/img/${file}-on-light.svg" width="${w}" height="${h}" alt="${esc(alt)}">`;
 
 function header(lang, page) {
 	const t = TEXT[lang];
@@ -79,7 +79,7 @@ function header(lang, page) {
 	return (
 		`<a class="skip" href="#main">${esc(t.skip)}</a>\n` +
 		`<header class="top">\n` +
-		`  <a class="logo" href="${href(lang)}">${logo('neostack-logo', 'NeoStack', '', 124, 28)}</a>\n` +
+		`  <a class="logo" href="${href(lang)}">${logo('neostack-logo', 'NeoStack', 124, 28)}</a>\n` +
 		`  <nav class="top-nav" aria-label="${esc(t.menu)}">${entries}${github('top-github')}${language}</nav>\n` +
 		`  <details class="top-menu"><summary>${esc(t.menu)}</summary><nav class="top-menu-panel" aria-label="${esc(t.menu)}">${entries}${github('')}${language}</nav></details>\n` +
 		`</header>`
