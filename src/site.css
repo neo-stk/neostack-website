@@ -21,18 +21,15 @@
   --rule: #2c3131;
   /* The edge of a control: 3:1 on the background */
   --control: #6a7474;
-  /* The shapes of the marks */
-  --sq: #58a6ff;
+  /* The marks' lime and teal */
   --ci: #a3e635;
   --ov: #3fd0c4;
-  /* The same three as text colours */
+  /* Blue and teal as text colours */
   --blue: #58a6ff;
-  --lime: #a3e635;
   --teal: #3fd0c4;
   --on-blue: #0c1b1e;
-  /* Bulwark's red: its shield, and as text */
+  /* Bulwark's red */
   --bw: #db2d54;
-  --bw-text: #f4718f;
   --display: "Funnel Display", "IBM Plex Sans", system-ui, sans-serif;
   --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
   /* The left and right edge of everything: 16 px on a phone, up to 56 px, and a centred
@@ -49,14 +46,11 @@
     --muted: #566064;
     --rule: #dde1e2;
     --control: #7e888b;
-    --sq: #1f6feb;
     --ci: #4d8f06;
     --ov: #0f9e96;
     --blue: #1f6feb;
-    --lime: #3d7a06;
     --teal: #0b7a74;
     --on-blue: #ffffff;
-    --bw-text: #c41f47;
     color-scheme: light;
   }
   .only-dark { display: none !important; }
@@ -84,9 +78,7 @@ a:focus-visible, summary:focus-visible {
   outline-offset: 3px;
 }
 .blue { color: var(--blue); }
-.lime { color: var(--lime); }
 .teal { color: var(--teal); }
-.bw { color: var(--bw-text); }
 /* A term that must not break at its hyphen, such as AGPL-3.0 */
 .nowrap { white-space: nowrap; }
 

@@ -53,18 +53,18 @@ const mono = (name) => read('src', 'logos', `${name}-logo-mono.svg`).trim().repl
 // ---------------------------------------------------------------- parts of a page
 
 /** A screenshot in the visitor's colour scheme, in two sizes: w and h are the larger file's */
-function shot(name, w, h, alt, sizes, eager = false) {
+function shot(name, w, h, alt, sizes) {
 	const set = (mode) => `/img/shot-${name}-${mode}-half.webp ${w / 2}w, /img/shot-${name}-${mode}.webp ${w}w`;
 	return (
 		`<picture><source media="(prefers-color-scheme: light)" type="image/webp" srcset="${set('light')}" sizes="${sizes}">` +
-		`<img class="shot" src="/img/shot-${name}-dark.webp" srcset="${set('dark')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`
+		`<img class="shot" src="/img/shot-${name}-dark.webp" srcset="${set('dark')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`
 	);
 }
 
 /** A logo for the dark and for the light scheme */
-const logo = (file, alt, cls, w, h) =>
-	`<img class="${cls} only-dark" src="/img/${file}-on-dark.svg" width="${w}" height="${h}" alt="${esc(alt)}">` +
-	`<img class="${cls} only-light" src="/img/${file}-on-light.svg" width="${w}" height="${h}" alt="${esc(alt)}">`;
+const logo = (file, alt, w, h) =>
+	`<img class="only-dark" src="/img/${file}-on-dark.svg" width="${w}" height="${h}" alt="${esc(alt)}">` +
+	`<img class="only-light" src="/img/${file}-on-light.svg" width="${w}" height="${h}" alt="${esc(alt)}">`;
 
 function header(lang, page) {
 	const t = TEXT[lang];
@@ -79,7 +79,7 @@ function header(lang, page) {
 	return (
 		`<a class="skip" href="#main">${esc(t.skip)}</a>\n` +
 		`<header class="top">\n` +
-		`  <a class="logo" href="${href(lang)}">${logo('neostack-logo', 'NeoStack', '', 124, 28)}</a>\n` +
+		`  <a class="logo" href="${href(lang)}">${logo('neostack-logo', 'NeoStack', 124, 28)}</a>\n` +
 		`  <nav class="top-nav" aria-label="${esc(t.menu)}">${entries}${github('top-github')}${language}</nav>\n` +
 		`  <details class="top-menu"><summary>${esc(t.menu)}</summary><nav class="top-menu-panel" aria-label="${esc(t.menu)}">${entries}${github('')}${language}</nav></details>\n` +
 		`</header>`

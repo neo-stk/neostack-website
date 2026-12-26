@@ -18,6 +18,7 @@ cd dist && python3 -m http.server 4477                    # look at it on http:/
 ```text
 build.mjs         the build: the frame of a page, the header, the footer, the home page's slabs
 check.mjs         what the build checks at its end
+test/serve.mjs    serves the built site to the two tests below
 test/fold.mjs     a browser test of the home page's first window
 test/seam.mjs     a browser test of the seams between the home page's slabs
 src/text.mjs      every sentence, in English and German, the company's details and the links

@@ -72,7 +72,7 @@ export const TEXT = {
 				alt: 'The NeoDesk console: folders and groups on the left, the devices with platform, last contact and status on the right'
 			},
 			neopbx: {
-				h2: 'A <span class="lime">phone system</span> you run yourself',
+				h2: 'A <span>phone system</span> you run yourself',
 				lead: 'NeoPBX is a Go server with a web console on top of Asterisk. It is planned so that everything can be done through the API, the command line and the console.',
 				facts: [
 					['In development', 'there is no release yet. You can try a development build from GitHub.'],
@@ -84,7 +84,7 @@ export const TEXT = {
 				alt: 'The NeoPBX console: extensions with number, name, department, caller ID and status'
 			},
 			bulwark: {
-				h2: '<span class="bw">Webmail</span> for Stalwart Mail Server',
+				h2: '<span>Webmail</span> for Stalwart Mail Server',
 				lead: 'Bulwark puts mail, calendar, contacts and files in one browser client that talks JMAP to your own server.',
 				facts: [
 					['Four apps', 'mail, calendar, contacts and files, with one search across all of them.'],
@@ -249,7 +249,7 @@ export const TEXT = {
 				alt: 'Die Konsole von NeoDesk: links Ordner und Gruppen, rechts die Geräte mit Plattform, letztem Kontakt und Status'
 			},
 			neopbx: {
-				h2: 'Eine <span class="lime">Telefonanlage</span>, die du selbst betreibst',
+				h2: 'Eine <span>Telefonanlage</span>, die du selbst betreibst',
 				lead: 'NeoPBX ist ein Go-Server mit Web-Konsole auf Basis von Asterisk. Geplant ist, dass sich alles über die API, die Kommandozeile und die Konsole erledigen lässt.',
 				facts: [
 					['In Entwicklung', 'es gibt noch kein Release. Einen Entwicklungsstand kannst du von GitHub ausprobieren.'],
@@ -261,7 +261,7 @@ export const TEXT = {
 				alt: 'Die Konsole von NeoPBX: Nebenstellen mit Nummer, Name, Abteilung, Anrufer-ID und Status'
 			},
 			bulwark: {
-				h2: '<span class="bw">Webmail</span> für Stalwart Mail Server',
+				h2: '<span>Webmail</span> für Stalwart Mail Server',
 				lead: 'Bulwark bringt E-Mail, Kalender, Kontakte und Dateien in einen Browser-Client, der per JMAP mit deinem eigenen Server spricht.',
 				facts: [
 					['Vier Apps', 'E-Mail, Kalender, Kontakte und Dateien, mit einer Suche über alle.'],
