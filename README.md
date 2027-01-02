@@ -63,7 +63,7 @@ PLAYWRIGHT=/path/to/node_modules/playwright node test/seam.mjs
 
 The screenshots are real ones from the products' own sites and docs, as WebP in two sizes
 (`shot-<product>-<dark|light>.webp` and `-half.webp`). The logos come from
-[neodeskapp/branding](https://github.com/neodeskapp/branding) and from Bulwark's project.
+[neo-stk/branding](https://github.com/neo-stk/branding) and from Bulwark's project.
 The one-colour logos in `src/logos/` are drawn with `fill="currentColor"`, so on the home
 page they take the text colour of the slab they lie on. Each holds its name (`role="img"`
 and `aria-label`), and Bulwark's also a clip path id, so each may appear once per page.

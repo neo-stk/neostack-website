@@ -7,19 +7,19 @@ export const COMPANY = {
 	street: 'Weingärten 22',
 	city: '31134 Hildesheim',
 	email: 'info@neostack.systems',
-	security: 'security@neode.sk'
+	security: 'security@neostack.systems'
 };
 
 /** Addresses outside this site */
 export const LINKS = {
-	github: 'https://github.com/neodeskapp',
+	github: 'https://github.com/neo-stk',
 	neodesk: 'https://neode.sk',
 	neodeskDocs: 'https://docs.neode.sk',
 	neodeskSupport: 'https://neode.sk/support/',
 	neodeskSecurity: 'https://neode.sk/security/',
 	neopbx: 'https://neopbx.org',
-	neopbxRepo: 'https://github.com/neodeskapp/neopbx',
-	neopbxIssues: 'https://github.com/neodeskapp/neopbx/issues',
+	neopbxDocs: 'https://docs.neopbx.org',
+	neopbxIssues: 'https://github.com/neo-stk/neopbx/issues',
 	bulwark: 'https://bulwarkmail.org',
 	bulwarkDemo: 'https://demo.bulwarkmail.org',
 	bulwarkAbout: 'https://bulwarkmail.org/about',
@@ -27,8 +27,8 @@ export const LINKS = {
 	bulwarkSecurity: 'https://github.com/bulwarkmail/webmail/security/policy',
 	bulwarkLicensing: 'https://license.bulwarkmail.org',
 	bulwarkBrand: 'https://bulwarkmail.org/brand',
-	securityPolicy: 'https://github.com/neodeskapp/.github/blob/main/SECURITY.md',
-	branding: 'https://github.com/neodeskapp/branding'
+	securityPolicy: 'https://github.com/neo-stk/.github/blob/main/SECURITY.md',
+	branding: 'https://github.com/neo-stk/branding'
 };
 
 const a = (href, text) => `<a href="${href}">${text}</a>`;
@@ -73,15 +73,15 @@ export const TEXT = {
 			},
 			neopbx: {
 				h2: 'A <span>phone system</span> you run yourself',
-				lead: 'NeoPBX is a Go server with a web console on top of Asterisk. It is planned so that everything can be done through the API, the command line and the console.',
+				lead: 'NeoPBX is a Go server with a web console on top of Asterisk. Everything it does can be done through the API, the command line and the console.',
 				facts: [
-					['In development', 'there is no release yet. You can try a development build from GitHub.'],
+					['Your phones', 'call from the browser, from the apps for Windows, Linux and Android, or with a SIP desk phone.'],
 					['On Asterisk', 'NeoPBX ships its own Asterisk build and decides what happens to every call.'],
 					['German and English first', 'prompts in both languages, the German number plan and German provider templates.']
 				],
-				site: 'Follow on GitHub',
-				more: 'Go to neopbx.org',
-				alt: 'The NeoPBX console: extensions with number, name, department, caller ID and status'
+				site: 'Go to neopbx.org',
+				more: 'Read the docs',
+				alt: 'The NeoPBX web caller: a running call at the top, the team with who is free, and a person’s page with buttons to call, transfer and chat'
 			},
 			bulwark: {
 				h2: '<span>Webmail</span> for Stalwart Mail Server',
@@ -120,7 +120,7 @@ export const TEXT = {
 				['free', 'Free help', [
 					'<p>Questions and bugs are answered in public, where the next person with the same question finds the answer.</p>',
 					`<ul><li>NeoDesk: ${a(LINKS.neodeskSupport, 'Support on neode.sk')} names the Discord server and the discussions on GitHub.</li>` +
-						`<li>NeoPBX: ${a(LINKS.neopbxIssues, 'the issues on GitHub')}. It is in development and has no release yet.</li>` +
+						`<li>NeoPBX: ${a(LINKS.neopbxIssues, 'the issues on GitHub')}.</li>` +
 						`<li>Bulwark: ${a(LINKS.bulwarkAbout, 'About and contact on bulwarkmail.org')} says which channel fits which question.</li></ul>`
 				]],
 				['paid', 'Paid support', [
@@ -157,10 +157,10 @@ export const TEXT = {
 						`<li>Bulwark: a private report on GitHub, as its ${a(LINKS.bulwarkSecurity, 'security policy')} describes.</li></ul>`
 				]],
 				['code', 'Code', [
-					`<p>NeoDesk and NeoPBX are developed at ${a(LINKS.github, 'github.com/neodeskapp')}, Bulwark at ${a(LINKS.bulwarkRepo, 'github.com/bulwarkmail')}. Each repository holds its licence, the AGPL-3.0.</p>`
+					`<p>NeoDesk and NeoPBX are developed at ${a(LINKS.github, 'github.com/neo-stk')}, Bulwark at ${a(LINKS.bulwarkRepo, 'github.com/bulwarkmail')}. Each repository holds its licence, the AGPL-3.0.</p>`
 				]],
 				['logos', 'Logos', [
-					`<p>The logos of NeoStack, NeoDesk and NeoPBX and the rules for using them are at ${a(LINKS.branding, 'github.com/neodeskapp/branding')}. Bulwark’s are at ${a(LINKS.bulwarkBrand, 'bulwarkmail.org/brand')}.</p>`
+					`<p>The logos of NeoStack, NeoDesk and NeoPBX and the rules for using them are at ${a(LINKS.branding, 'github.com/neo-stk/branding')}. Bulwark’s are at ${a(LINKS.bulwarkBrand, 'bulwarkmail.org/brand')}.</p>`
 				]]
 			]
 		},
@@ -250,15 +250,15 @@ export const TEXT = {
 			},
 			neopbx: {
 				h2: 'Eine <span>Telefonanlage</span>, die du selbst betreibst',
-				lead: 'NeoPBX ist ein Go-Server mit Web-Konsole auf Basis von Asterisk. Geplant ist, dass sich alles über die API, die Kommandozeile und die Konsole erledigen lässt.',
+				lead: 'NeoPBX ist ein Go-Server mit Web-Konsole auf Basis von Asterisk. Alles lässt sich über die API, die Kommandozeile und die Konsole erledigen.',
 				facts: [
-					['In Entwicklung', 'es gibt noch kein Release. Einen Entwicklungsstand kannst du von GitHub ausprobieren.'],
+					['Deine Telefone', 'telefoniere im Browser, mit den Apps für Windows, Linux und Android oder mit einem SIP-Tischtelefon.'],
 					['Auf Basis von Asterisk', 'NeoPBX bringt einen eigenen Asterisk-Build mit und entscheidet, was mit jedem Anruf passiert.'],
 					['Zuerst Deutsch und Englisch', 'Ansagen in beiden Sprachen, der deutsche Rufnummernplan und Vorlagen für deutsche Anbieter.']
 				],
-				site: 'Auf GitHub verfolgen',
-				more: 'Zu neopbx.org',
-				alt: 'Die Konsole von NeoPBX: Nebenstellen mit Nummer, Name, Abteilung, Anrufer-ID und Status'
+				site: 'Zu neopbx.org',
+				more: 'Zur Doku',
+				alt: 'Das Web-Telefon von NeoPBX: oben ein laufendes Gespräch, links das Team mit Status, rechts die Seite einer Person mit Anrufen, Weiterleiten und Chat'
 			},
 			bulwark: {
 				h2: '<span>Webmail</span> für Stalwart Mail Server',
@@ -297,7 +297,7 @@ export const TEXT = {
 				['free', 'Kostenlose Hilfe', [
 					'<p>Fragen und Fehler werden öffentlich beantwortet, damit der Nächste mit derselben Frage die Antwort findet.</p>',
 					`<ul><li>NeoDesk: ${a('https://neode.sk/de/support/', 'Support auf neode.sk')} nennt den Discord-Server und die Diskussionen auf GitHub.</li>` +
-						`<li>NeoPBX: ${a(LINKS.neopbxIssues, 'die Issues auf GitHub')}. Es ist in Entwicklung und noch nicht veröffentlicht.</li>` +
+						`<li>NeoPBX: ${a(LINKS.neopbxIssues, 'die Issues auf GitHub')}.</li>` +
 						`<li>Bulwark: ${a(LINKS.bulwarkAbout, 'About and contact auf bulwarkmail.org')} sagt, welcher Kanal zu welcher Frage passt.</li></ul>`
 				]],
 				['paid', 'Bezahlter Support', [
@@ -334,10 +334,10 @@ export const TEXT = {
 						`<li>Bulwark: eine vertrauliche Meldung auf GitHub, wie es die ${a(LINKS.bulwarkSecurity, 'Sicherheitsrichtlinie')} beschreibt.</li></ul>`
 				]],
 				['code', 'Code', [
-					`<p>NeoDesk und NeoPBX werden unter ${a(LINKS.github, 'github.com/neodeskapp')} entwickelt, Bulwark unter ${a(LINKS.bulwarkRepo, 'github.com/bulwarkmail')}. Jedes Repository enthält seine Lizenz, die AGPL-3.0.</p>`
+					`<p>NeoDesk und NeoPBX werden unter ${a(LINKS.github, 'github.com/neo-stk')} entwickelt, Bulwark unter ${a(LINKS.bulwarkRepo, 'github.com/bulwarkmail')}. Jedes Repository enthält seine Lizenz, die AGPL-3.0.</p>`
 				]],
 				['logos', 'Logos', [
-					`<p>Die Logos von NeoStack, NeoDesk und NeoPBX und die Regeln für ihre Verwendung liegen unter ${a(LINKS.branding, 'github.com/neodeskapp/branding')}. Die von Bulwark findest du unter ${a(LINKS.bulwarkBrand, 'bulwarkmail.org/brand')}.</p>`
+					`<p>Die Logos von NeoStack, NeoDesk und NeoPBX und die Regeln für ihre Verwendung liegen unter ${a(LINKS.branding, 'github.com/neo-stk/branding')}. Die von Bulwark findest du unter ${a(LINKS.bulwarkBrand, 'bulwarkmail.org/brand')}.</p>`
 				]]
 			]
 		},
