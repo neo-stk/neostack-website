@@ -38,7 +38,7 @@ const href = (lang, page = '') => `${LANGS.find((l) => l.code === lang).prefix}/
 
 // ---------------------------------------------------------------- the marks
 
-/** NeoStack: the two slabs, as neodeskapp/branding draws them; the opening draws it larger
+/** NeoStack: the two slabs, as neo-stk/branding draws them; the opening draws it larger
     than the window */
 const LAYERS =
 	'<svg class="mark" viewBox="10 10 44 44" aria-hidden="true" focusable="false">' +
@@ -177,7 +177,7 @@ function home(lang) {
   </div>
 </section>
 ${product(t.neodesk, 'products', 'desk', 'neodesk', shot('neodesk', 1600, 907, t.neodesk.alt, wide), LINKS.neodesk, LINKS.neodeskDocs)}
-${product(t.neopbx, 'neopbx', 'pbx', 'neopbx', shot('neopbx', 1280, 800, t.neopbx.alt, wide), LINKS.neopbxRepo, LINKS.neopbx)}
+${product(t.neopbx, 'neopbx', 'pbx', 'neopbx', shot('neopbx', 1600, 937, t.neopbx.alt, wide), LINKS.neopbx, LINKS.neopbxDocs)}
 ${product(t.bulwark, 'bulwark', 'bw', 'bulwark', shot('bulwark', 1600, 900, t.bulwark.alt, wide), LINKS.bulwark, LINKS.bulwarkDemo)}
 <section class="layer layer-base" id="shared">
   <div class="layer-in">
